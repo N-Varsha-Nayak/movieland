@@ -1,0 +1,42 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MovieLand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="hero" id="hero">
+    <div class="hero-overlay"></div>
+    <nav class="nav">
+      <div class="logo">MOVIELAND</div>
+      <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">TV Shows</a>
+        <a href="#">Movies</a>
+        <a href="#">New & Popular</a>
+        <a href="#">My List</a>
+      </div>
+    </nav>
+
+    <div class="hero-content">
+      <span class="hero-tag">MOVIELAND ORIGINAL</span>
+      <h1 id="hero-title">Loading...</h1>
+      <p id="hero-plot"></p>
+      <div class="hero-meta" id="hero-meta"></div>
+      <div class="hero-actions">
+        <button class="btn btn-play">Play</button>
+        <button class="btn btn-info">More Info</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="rows" id="rows"></main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
