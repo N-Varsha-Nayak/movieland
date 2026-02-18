@@ -18,6 +18,8 @@ body {
   font-family: "Nunito Sans", sans-serif;
 }
 
+/* ================= HERO ================= */
+
 .hero {
   position: relative;
   height: 78vh;
@@ -130,6 +132,8 @@ body {
   color: #fff;
 }
 
+/* ================= ROWS ================= */
+
 .rows {
   margin-top: -80px;
   position: relative;
@@ -147,6 +151,7 @@ body {
   font-size: 1.4rem;
 }
 
+/* HIDE SCROLLBAR BUT KEEP SCROLL */
 .row-track {
   display: grid;
   grid-auto-flow: column;
@@ -154,8 +159,16 @@ body {
   gap: 0.7rem;
   overflow-x: auto;
   padding: 0 3.5rem;
-  scrollbar-width: thin;
+
+  scrollbar-width: none;       /* Firefox */
+  -ms-overflow-style: none;    /* IE / old Edge */
 }
+
+.row-track::-webkit-scrollbar {
+  display: none;               /* Chrome / Safari */
+}
+
+/* ================= CARDS ================= */
 
 .card {
   position: relative;
@@ -189,6 +202,8 @@ body {
   font-weight: 700;
 }
 
+/* ================= MOBILE ================= */
+
 @media (max-width: 860px) {
   .nav {
     padding: 1.15rem 1rem;
@@ -220,4 +235,38 @@ body {
   .card {
     min-height: 210px;
   }
+}
+/* ================= SCROLL ARROWS ================= */
+
+.row-container {
+  position: relative;
+}
+
+.scroll-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 100%;
+  width: 60px;
+  border: none;
+  font-size: 2.5rem;
+  color: white;
+  cursor: pointer;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  background: linear-gradient(to right, rgba(0,0,0,0.8), transparent);
+}
+
+.scroll-btn.left {
+  left: 0;
+}
+
+.scroll-btn.right {
+  right: 0;
+  background: linear-gradient(to left, rgba(0,0,0,0.8), transparent);
+}
+
+.row-container:hover .scroll-btn {
+  opacity: 1;
 }

@@ -23,22 +23,17 @@ async function fetchById(imdbID) {
 }
 
 function pickHeroBackground(movie) {
-  if (movie.Poster && movie.Poster !== "N/A") {
-    return movie.Poster;
-  }
-  return "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1600&q=70";
+  return movie.Poster && movie.Poster !== "N/A"
+    ? movie.Poster
+    : "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1600&q=70";
 }
 
 function renderCard(movie) {
   const article = document.createElement("article");
   article.className = "card";
-
-  if (movie.Poster && movie.Poster !== "N/A") {
-    article.innerHTML = `<img src="${movie.Poster}" alt="${movie.Title}" loading="lazy" />`;
-  } else {
-    article.innerHTML = `<div class="card-fallback">${movie.Title}</div>`;
-  }
-
+  article.innerHTML = movie.Poster && movie.Poster !== "N/A"
+    ? `<img src="${movie.Poster}" alt="${movie.Title}" />`
+    : `<div class="card-fallback">${movie.Title}</div>`;
   return article;
 }
 
@@ -53,6 +48,17 @@ function renderRows(rowData) {
     const heading = document.createElement("h2");
     heading.textContent = row.title;
 
+    const container = document.createElement("div");
+    container.className = "row-container";
+
+    const leftBtn = document.createElement("button");
+    leftBtn.className = "scroll-btn left";
+    leftBtn.textContent = "❮";
+
+    const rightBtn = document.createElement("button");
+    rightBtn.className = "scroll-btn right";
+    rightBtn.textContent = "❯";
+
     const track = document.createElement("div");
     track.className = "row-track";
 
@@ -60,45 +66,33 @@ function renderRows(rowData) {
       track.appendChild(renderCard(movie));
     });
 
-    section.append(heading, track);
+    leftBtn.onclick = () => track.scrollBy({ left: -600, behavior: "smooth" });
+    rightBtn.onclick = () => track.scrollBy({ left: 600, behavior: "smooth" });
+
+    container.append(leftBtn, track, rightBtn);
+    section.append(heading, container);
     rowsEl.appendChild(section);
   });
 }
 
 function renderHero(movie) {
-  const hero = document.getElementById("hero");
-  const title = document.getElementById("hero-title");
-  const plot = document.getElementById("hero-plot");
-  const meta = document.getElementById("hero-meta");
-
-  hero.style.backgroundImage = `url('${pickHeroBackground(movie)}')`;
-  title.textContent = movie.Title || "Featured Movie";
-  plot.textContent = movie.Plot && movie.Plot !== "N/A" ? movie.Plot : "Discover top movies from the OMDb catalog.";
-
-  const bits = [movie.Year, movie.Rated, movie.Runtime].filter(Boolean).join(" • ");
-  meta.textContent = bits;
+  document.getElementById("hero").style.backgroundImage = `url('${pickHeroBackground(movie)}')`;
+  document.getElementById("hero-title").textContent = movie.Title;
+  document.getElementById("hero-plot").textContent = movie.Plot;
+  document.getElementById("hero-meta").textContent =
+    [movie.Year, movie.Rated, movie.Runtime].filter(Boolean).join(" • ");
 }
 
 async function init() {
-  try {
-    const listResults = await Promise.all(categories.map((cat) => fetchBySearch(cat.query)));
+  const results = await Promise.all(categories.map(c => fetchBySearch(c.query)));
+  const rowData = categories.map((c, i) => ({
+    title: c.title,
+    movies: results[i].slice(0, 12)
+  }));
 
-    const rowData = categories.map((cat, idx) => ({
-      title: cat.title,
-      movies: listResults[idx].slice(0, 12)
-    }));
-
-    renderRows(rowData);
-
-    const firstMovie = rowData[0]?.movies?.[0];
-    if (firstMovie?.imdbID) {
-      const heroMovie = await fetchById(firstMovie.imdbID);
-      renderHero(heroMovie);
-    }
-  } catch (err) {
-    document.getElementById("hero-title").textContent = "Unable to load movies";
-    document.getElementById("hero-plot").textContent = "Please check your internet connection or OMDb availability.";
-  }
+  renderRows(rowData);
+  const heroMovie = await fetchById(rowData[0].movies[0].imdbID);
+  renderHero(heroMovie);
 }
 
 init();
